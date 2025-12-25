@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>現在時刻</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Hiragino Kaku Gothic StdN";
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        body {
+            color: #FFFFFF;
+            font-family: 'Hiragino Kaku Gothic Pro', sans-serif;
+            padding: 16px;
+            width: 310px;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #555;
+            margin: 16px 0;
+        }
+        .date-display {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 0.48px;
+            line-height: 100%;
+        }
+        .day-name {
+            font-size: 16px;
+        }
+        .time-display {
+            font-size: 40px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            line-height: 100%;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <p class="date-display" id="dateDisplay">00/00</p>
+    <hr>
+    <p class="time-display" id="timeDisplay">00:00</p>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+
+            document.getElementById('timeDisplay').textContent = `${hours}:${minutes}`;
+
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const date = String(now.getDate()).padStart(2, '0');
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const dayName = dayNames[now.getDay()];
+
+            document.getElementById('dateDisplay').innerHTML = `${month}/${date} <span class="day-name">${dayName}</span>`;
+        }
+
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+</html>
