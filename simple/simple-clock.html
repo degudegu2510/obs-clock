@@ -5,22 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>現在時刻</title>
     <style>
+        :root {
+          --font-family: "Hiragino Kaku Gothic StdN", sans-serif;
+          --text-color: #FFFFFF;
+          --hr-color: #555555;
+        }
         * {
             box-sizing: border-box;
-            font-family: "Hiragino Kaku Gothic StdN";
+            font-family: var(--font-family);
             margin: 0;
             padding: 0;
             text-align: center;
         }
         body {
-            color: #FFFFFF;
-            font-family: 'Hiragino Kaku Gothic Pro', sans-serif;
+            color: var(--text-color);
+            font-family:  var(--font-family);
             padding: 16px;
             width: 310px;
         }
         hr {
             border: none;
-            border-top: 1px solid #555;
+            border-top: 1px solid var(--hr-color);
             margin: 16px 0;
         }
         .date-display {
